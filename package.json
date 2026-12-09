@@ -1,0 +1,18 @@
+{
+  "name": "tampermonkey-public",
+  "version": "1.0.0",
+  "description": "Nhiều chương trình Tampermonkey trong một repo: src/scripts/<tên>/ → dist/<tên>.user.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "rollup -c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/20206205Tech/tampermonkey-public.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "rollup": "^4.59.0"
+  }
+}
