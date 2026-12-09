@@ -1,10 +1,11 @@
-import { BUTTON_ID, PANEL_ID, COLORS, KEEP_DAYS, MAX_BYTES } from "./config.js";
-import { floatingButton, flash } from "../../shared/floatingButton.js";
+import { BUTTON_ID, PANEL_ID, COLORS as DEFAULT_COLORS, KEEP_DAYS, MAX_BYTES } from "./config.js";
+import { floatingButton, flash } from "../floatingButton.js";
 import { count, clear, totalBytes } from "./store.js";
 import { paused, setPaused, onRecord } from "./record.js";
 import { exportJson } from "./exportJson.js";
 
 let total = 0;
+let COLORS = DEFAULT_COLORS;
 const label = () => `${paused() ? "⏸️" : "📡"} API ${total}`;
 
 function refresh(btn) {
@@ -50,9 +51,11 @@ async function togglePanel(btn) {
   document.body.appendChild(p);
 }
 
-export async function mountPanel() {
+// title: tên hiện khi rê chuột; colors: màu nút riêng của từng script (mặc định trong config.js).
+export async function mountPanel({ title = "API Recorder", colors } = {}) {
+  if (colors) COLORS = colors;
   const btn = floatingButton({ id: BUTTON_ID, text: "📡 API …", colors: COLORS, onClick: togglePanel });
-  btn.title = "HDC Internal API Recorder: bấm để export / tạm dừng / xoá";
+  btn.title = `${title}: bấm để export / tạm dừng / xoá`;
   total = await count().catch(() => 0);
   refresh(btn);
   onRecord(() => { total++; refresh(btn); });

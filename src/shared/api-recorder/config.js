@@ -1,4 +1,5 @@
-// Hằng số của HDC Internal API Recorder.
+// Hằng số dùng chung của các script API Recorder (mỗi trang web một script, 09/12).
+// DB_NAME giữ nguyên: IndexedDB tách theo trang web sẵn, dữ liệu đã ghi trước khi tách script vẫn còn.
 export const DB_NAME = "tm-hdc-api-recorder";
 export const STORE = "requests";
 export const PAUSE_KEY = "tm-hdc-api-recorder-paused"; // localStorage: "1" = tạm dừng ghi
