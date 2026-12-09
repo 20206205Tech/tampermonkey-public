@@ -2,8 +2,8 @@
 // mọi project (https://gitlab.com/<nhóm>/<project>/-/pipelines/<id>).
 export default {
   name: "GitLab Pipeline MR Branch",
-  description: "Nút nổi trên trang pipeline GitLab: lấy nhánh nguồn của merge request (bấm để mở trang theo nhánh)",
-  version: "0.0.3",
+  description: "Nút nổi trên trang pipeline GitLab: bấm mở ArgoCD (dev / stg / prod) của repo theo nhánh đích của MR",
+  version: "0.0.4",
   match: ["https://gitlab.com/*/-/pipelines/*"],
   icon: "https://www.google.com/s2/favicons?sz=64&domain=gitlab.com",
   grant: ["none"],

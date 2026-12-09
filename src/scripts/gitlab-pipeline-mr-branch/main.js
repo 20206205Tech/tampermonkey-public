@@ -1,5 +1,6 @@
 import { pipelineFromUrl } from "./pipelineFromUrl.js";
 import { getBranchInfo } from "./getBranchInfo.js";
+import { argoTarget } from "./argoTarget.js";
 import { showButton, showError } from "./createFloatingButton.js";
 
 let lastPath = "";
@@ -10,7 +11,8 @@ async function update() {
   const pipeline = pipelineFromUrl();
   if (!pipeline) return;
   try {
-    showButton(await getBranchInfo(pipeline));
+    const info = await getBranchInfo(pipeline);
+    showButton(info, argoTarget(pipeline.project, info));
   } catch (err) {
     showError("Không lấy được nhánh");
     console.warn("[gitlab-pipeline-mr-branch]", err);
