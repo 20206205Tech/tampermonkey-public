@@ -1,6 +1,6 @@
-import { BUTTON_ID, PANEL_ID, COLORS, KEEP_DAYS } from "./config.js";
+import { BUTTON_ID, PANEL_ID, COLORS, KEEP_DAYS, MAX_BYTES } from "./config.js";
 import { floatingButton, flash } from "../../shared/floatingButton.js";
-import { count, clear } from "./store.js";
+import { count, clear, totalBytes } from "./store.js";
 import { paused, setPaused, onRecord } from "./record.js";
 import { exportJson } from "./exportJson.js";
 
@@ -24,7 +24,9 @@ function item(text, onClick) {
   return b;
 }
 
-function togglePanel(btn) {
+const mb = (b) => `${(b / 1048576).toFixed(1)} MB`;
+
+async function togglePanel(btn) {
   const old = document.getElementById(PANEL_ID);
   if (old) return old.remove();
   const p = document.createElement("div");
@@ -32,7 +34,8 @@ function togglePanel(btn) {
   Object.assign(p.style, { position: "fixed", right: "24px", bottom: "72px", zIndex: "99999", background: "#fff",
     borderRadius: "8px", boxShadow: "0 4px 12px rgba(0,0,0,0.4)", padding: "6px", minWidth: "240px" });
   const info = document.createElement("div");
-  info.textContent = `Đã ghi ${total} request (giữ ${KEEP_DAYS} ngày, chỉ trong trình duyệt này)`;
+  const bytes = await totalBytes().catch(() => 0);
+  info.textContent = `${location.host}: đã ghi ${total} request · ${mb(bytes)} / ${mb(MAX_BYTES)} (giữ ${KEEP_DAYS} ngày, chỉ trong trình duyệt này)`;
   Object.assign(info.style, { font: "12px sans-serif", color: "#626F86", padding: "6px 12px" });
   p.append(
     info,

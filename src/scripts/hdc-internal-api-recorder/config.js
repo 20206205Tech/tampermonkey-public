@@ -5,6 +5,7 @@ export const PAUSE_KEY = "tm-hdc-api-recorder-paused"; // localStorage: "1" = t�
 
 export const KEEP_DAYS = 90; // tự xoá bản ghi cũ hơn
 export const MAX_RECORDS = 200000; // quá thì xoá bớt bản ghi cũ nhất
+export const MAX_BYTES = 200 * 1024 * 1024; // tổng dung lượng tối đa mỗi trang web (≈ 200 MB), quá thì xoá bản cũ nhất
 export const MAX_REQ_BODY = 20000; // ký tự, cắt bớt body request
 export const MAX_RES_BODY = 50000; // ký tự, cắt bớt body response
 
