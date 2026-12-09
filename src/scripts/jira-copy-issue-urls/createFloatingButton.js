@@ -1,6 +1,6 @@
 import { BUTTON_ID, BUTTON_TEXT, BUTTON_STYLE, COLORS, RESET_AFTER_MS } from "./config.js";
 import { getSelectedUrls } from "./getSelectedUrls.js";
-import { copyText } from "./copyText.js";
+import { copyText } from "../../shared/copyText.js";
 
 function onClick(btn) {
   const urls = getSelectedUrls();
