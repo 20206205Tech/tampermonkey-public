@@ -26,3 +26,7 @@ SCRIPTS=1,3 npm run build  # chỉ build vài chương trình
 ## Cài vào Tampermonkey
 Push lên `main` → GitHub Actions (`.github/workflows/build.yml`) build và đẩy `dist/` sang nhánh `build`. Mở link:
 `https://github.com/20206205Tech/tampermonkey-public/raw/build/dist/<tên>.user.js`
+
+## Trên VPS
+Commit trên `main` thì hook post-commit chung (`.share/configs/git-hooks/_dispatch`) tự `git push origin main`
+(log: `.git/auto-push.log`).
