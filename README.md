@@ -10,7 +10,7 @@ dist/<tên>.user.js          # kết quả build (không commit; GitHub Actions 
 ```
 
 ## Thêm chương trình
-1. Tạo `src/scripts/<tên>/main.js` và `meta.js` (chép từ `src/scripts/1/`).
+1. Tạo `src/scripts/<tên>/main.js` và `meta.js` (chép từ `src/scripts/jira-copy-issue-urls/`).
 2. `npm run build` → `dist/<tên>.user.js`. Không cần sửa `rollup.config.mjs`.
 3. Tăng `version` trong `meta.js` mỗi lần đổi code để Tampermonkey tự cập nhật.
 
