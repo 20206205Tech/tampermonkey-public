@@ -1,0 +1,45 @@
+# Build mọi chương trình (src/scripts/<tên>/ → dist/<tên>.user.js) rồi đẩy dist/ sang nhánh `build`.
+# Tampermonkey cài / tự cập nhật từ: https://github.com/20206205Tech/tampermonkey-public/raw/build/dist/<tên>.user.js
+name: Build userscripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build all scripts
+        run: npm run build
+
+      - name: Liệt kê file đã build
+        run: ls -la dist/
+
+      - name: Đẩy dist/ sang nhánh build
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B build
+          git add -f dist/
+          git commit -m "Auto-build từ commit: ${GITHUB_SHA::7}" || echo "Không có thay đổi nào để commit"
+          git push -f origin build
