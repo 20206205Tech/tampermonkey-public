@@ -11,6 +11,9 @@ export const HEADER_LINK_SELECTOR = "#content-body header .gl-text-subtle a";
 
 // Cùng kiểu nút Jira (shared/floatingButton.js), chỉ đổi màu theo GitLab
 export const COLORS = { normal: "#FC6D26", hover: "#FCA326", done: "#4BCE97", error: "#DD2B0E", text: "#1D2125" };
-// Tên nhánh dài: cắt bớt trên nút (đủ tên vẫn có khi copy / rê chuột)
+// Tên nhánh dài: cắt bớt trên nút (đủ tên vẫn dùng khi mở URL / rê chuột)
 export const MAX_LABEL = 32;
 
+
+// Bấm nút → mở URL này ở tab mới, {branch} thay bằng tên nhánh (đã mã hoá cho URL). (09/12: thay cho copy)
+export const OPEN_URL = "https://example.com/?branch={branch}";
