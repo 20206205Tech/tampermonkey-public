@@ -1,35 +1,41 @@
-// Trang ArgoCD (danh sách Pod) theo môi trường + repo (temp/a.md 09/12). Repo không có ở đây = không có app ArgoCD.
-const DEV = "https://dev.argocd.hdc-flowtech.com/applications/argocd";
-const DEPLOY = "https://deploy.musashino-rag.io.vn/applications/argocd";
+// Trang ArgoCD (danh sách Pod) theo môi trường + repo: chép nguyên URL từ temp/b.md (09/12).
+// Vài app không có đoạn /argocd/ trong URL (be-prod, admin-prod, mrag-media-agent-stg/prod): giữ đúng như danh sách gốc.
+// Repo không có ở đây (widgetbe, widgetui, mragmigration, mragwebsite) = không có app ArgoCD.
+const DEV = "https://dev.argocd.hdc-flowtech.com/applications";
+const DEPLOY = "https://deploy.musashino-rag.io.vn/applications";
 const POD = "?resource=kind%3APod";
 
 const apps = (base, map) => Object.fromEntries(Object.entries(map).map(([repo, app]) => [repo, `${base}/${app}${POD}`]));
 
 export const ARGOCD = {
   dev: apps(DEV, {
-    hb: "mrag-hyd-builder",
-    superadminbe: "mrag-superadmin",
-    superadminui: "mrag-superadmin-ui",
-    adminbe: "mrag-be",
-    adminui: "mrag-admin-ui",
-    userbe: "mrag-be-user",
-    userui: "mrag-user-ui-v2",
+    hb: "argocd/mrag-hyd-builder",
+    superadminbe: "argocd/mrag-superadmin",
+    superadminui: "argocd/mrag-superadmin-ui",
+    adminbe: "argocd/mrag-be",
+    adminui: "argocd/mrag-admin-ui",
+    userbe: "argocd/mrag-be-user",
+    userui: "argocd/mrag-user-ui-v2",
+    musamediaagent: "argocd/mrag-media-agent",
   }),
   stg: apps(DEPLOY, {
-    hb: "mrag-hyd-builder-stg",
-    superadminbe: "mrag-superadmin-stg",
-    superadminui: "mrag-superadmin-ui-stg",
-    adminbe: "mrag-be-stg",
-    adminui: "mrag-admin-ui-stg",
-    userbe: "mrag-be-user-stg",
-    userui: "mrag-user-ui-v2-stg",
+    hb: "argocd/mrag-hyd-builder-stg",
+    superadminbe: "argocd/mrag-superadmin-stg",
+    superadminui: "argocd/mrag-superadmin-ui-stg",
+    adminbe: "argocd/mrag-be-stg",
+    adminui: "argocd/mrag-admin-ui-stg",
+    userbe: "argocd/mrag-be-user-stg",
+    userui: "argocd/mrag-user-ui-v2-stg",
+    musamediaagent: "mrag-media-agent-stg",
   }),
-  // adminbe / adminui prod: đang comment trong danh sách gốc (chưa rõ tên app) → chưa có
   prod: apps(DEPLOY, {
-    hb: "hybrid-builder-prod",
-    superadminbe: "mrag-superadmin-prod",
-    superadminui: "mrag-superadmin-ui-prod",
-    userbe: "mrag-be-user-prod",
-    userui: "mrag-user-ui-prod",
+    hb: "argocd/hybrid-builder-prod",
+    superadminbe: "argocd/mrag-superadmin-prod",
+    superadminui: "argocd/mrag-superadmin-ui-prod",
+    adminbe: "be-prod",
+    adminui: "admin-prod",
+    userbe: "argocd/mrag-be-user-prod",
+    userui: "argocd/mrag-user-ui-prod",
+    musamediaagent: "mrag-media-agent-prod",
   }),
 };
