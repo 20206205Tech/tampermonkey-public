@@ -3,7 +3,7 @@
 export default {
   name: "GitLab Pipeline MR Branch",
   description: "Nút nổi trên trang pipeline GitLab: lấy nhánh nguồn của merge request (bấm để copy)",
-  version: "0.0.1",
+  version: "0.0.2",
   match: ["https://gitlab.com/*/-/pipelines/*"],
   icon: "https://www.google.com/s2/favicons?sz=64&domain=gitlab.com",
   grant: ["GM_setClipboard"],

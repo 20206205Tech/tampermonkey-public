@@ -9,25 +9,8 @@ export const MR_REF_RE = /^refs\/merge-requests\/(\d+)\//;
 // Dự phòng khi API lỗi: link MR / nhánh ở phần đầu trang pipeline (người dùng gửi selector, 09/12)
 export const HEADER_LINK_SELECTOR = "#content-body header .gl-text-subtle a";
 
-export const COLORS = { normal: "#FC6D26", hover: "#E24329", done: "#2DA160", error: "#DD2B0E", text: "#FFFFFF" };
+// Cùng kiểu nút Jira (shared/floatingButton.js), chỉ đổi màu theo GitLab
+export const COLORS = { normal: "#FC6D26", hover: "#FCA326", done: "#4BCE97", error: "#DD2B0E", text: "#1D2125" };
+// Tên nhánh dài: cắt bớt trên nút (đủ tên vẫn có khi copy / rê chuột)
+export const MAX_LABEL = 32;
 
-export const BUTTON_STYLE = {
-  position: "fixed",
-  bottom: "24px",
-  right: "24px",
-  zIndex: "99999",
-  maxWidth: "60vw",
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-  backgroundColor: COLORS.normal,
-  color: COLORS.text,
-  border: "none",
-  borderRadius: "8px",
-  padding: "10px 16px",
-  fontWeight: "600",
-  fontSize: "14px",
-  cursor: "pointer",
-  boxShadow: "0 4px 12px rgba(0, 0, 0, 0.4)",
-  transition: "all 0.2s ease",
-};

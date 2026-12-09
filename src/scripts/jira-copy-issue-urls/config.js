@@ -17,22 +17,3 @@ export const COLORS = {
   text: "#1D2125",
 };
 
-export const BUTTON_STYLE = {
-  position: "fixed",
-  bottom: "24px",
-  right: "24px",
-  zIndex: "99999",
-  backgroundColor: COLORS.normal,
-  color: COLORS.text,
-  border: "none",
-  borderRadius: "8px",
-  padding: "10px 16px",
-  fontWeight: "600",
-  fontSize: "14px",
-  cursor: "pointer",
-  boxShadow: "0 4px 12px rgba(0, 0, 0, 0.4)",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "6px",
-  transition: "all 0.2s ease",
-};
