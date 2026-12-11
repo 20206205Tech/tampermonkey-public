@@ -17,11 +17,11 @@ export function showButton(info, argo) {
   const btn = button();
   btn.dataset.state = argo.url ? "" : "error";
   btn.dataset.url = argo.url;
-  btn.dataset.label = argo.url ? `🚀 ${argo.repo} · ${argo.env}` : `🌿 ${cut(info.branch)}`;
+  btn.dataset.label = argo.url ? `🚀 ${argo.repo} · ${argo.env}${info.tag ? ` · ${cut(info.branch)}` : ""}` : `🌿 ${cut(info.branch)}`;
   btn.textContent = btn.dataset.label;
   btn.style.backgroundColor = argo.url ? COLORS.normal : COLORS.disabled;
   btn.style.cursor = argo.url ? "pointer" : "default";
-  const mr = info.source === "mr" ? `!${info.iid}: ${info.branch} → ${info.target}\n${info.url}\n` : `Nhánh: ${info.branch}\n`;
+  const mr = info.source === "mr" ? `!${info.iid}: ${info.branch} → ${info.target}\n${info.url}\n` : `${info.tag ? "Tag" : "Nhánh"}: ${info.branch}\n`;
   btn.title = mr + (argo.url ? `Bấm để mở ArgoCD ${argo.env}:\n${argo.url}` : `Không mở ArgoCD: ${argo.reason}`);
   return btn;
 }

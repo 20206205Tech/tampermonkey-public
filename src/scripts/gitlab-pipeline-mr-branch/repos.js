@@ -15,4 +15,14 @@ export const REPOS = {
 };
 
 // Nhánh → môi trường: mỗi repo có develop hoặc dev, staging, main.
-export const ENV_BY_BRANCH = { develop: "dev", dev: "dev", staging: "stg", main: "prod" };
+const ENV_BY_BRANCH = { develop: "dev", dev: "dev", staging: "stg", main: "prod" };
+// Nhánh release (release/11-12-2026…) gom code cho prod; tag x.y.z là thứ CI dùng để deploy prod (.gitlab-ci.yml:
+// rules `$CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+$/` ở mọi repo, 11/12).
+const RELEASE_RE = /^release\//;
+const PROD_TAG_RE = /^\d+\.\d+\.\d+$/;
+
+// ref + có phải tag → "dev" | "stg" | "prod" | "" (không deploy).
+export function envOf(ref, isTag = false) {
+  if (isTag) return PROD_TAG_RE.test(ref) ? "prod" : "";
+  return ENV_BY_BRANCH[ref] || (RELEASE_RE.test(ref) ? "prod" : "");
+}
