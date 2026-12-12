@@ -3,7 +3,7 @@
 export default {
   name: "xspace.base.vn API Recorder",
   description: "Ghi lại request API (GET / POST…) của xspace.base.vn nhiều ngày, export JSON để phân tích",
-  version: "0.0.1",
+  version: "0.0.2",
   match: ["https://xspace.base.vn/*"],
   icon: "https://www.google.com/s2/favicons?sz=64&domain=base.vn",
   grant: ["none"],

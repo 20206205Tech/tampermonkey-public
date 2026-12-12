@@ -17,6 +17,12 @@ export function isTextual(contentType) {
   return !contentType || /json|text|xml|html|csv|javascript|urlencoded/i.test(contentType);
 }
 
+// Response dạng luồng không kết thúc (SSE / watch của ArgoCD `/api/v1/stream/...`): KHÔNG đọc body (clone sẽ giữ dữ liệu
+// mãi trong bộ nhớ, text() không bao giờ xong) → chỉ ghi dòng "đã mở luồng". Xét theo content-type + đường dẫn /stream/.
+export function isStream(contentType, url) {
+  return /event-stream|ndjson|x-ndjson|grpc/i.test(contentType || "") || /\/stream(\/|\?|$)/.test(String(url));
+}
+
 // Lưu 1 request đã xong. Lỗi lưu không được làm hỏng trang → nuốt lỗi.
 export function save({ kind, method, url, reqHeaders, reqBody, status, statusText, resType, resBody, started, error }) {
   if (paused()) return;

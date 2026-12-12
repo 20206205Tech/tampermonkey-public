@@ -4,7 +4,7 @@
 export default {
   name: "HDC Internal API Recorder",
   description: "Ghi lại request API (GET / POST…) của internal.hdc-flowtech.com nhiều ngày, export JSON để phân tích",
-  version: "0.0.3",
+  version: "0.0.4",
   match: ["https://internal.hdc-flowtech.com/*"],
   icon: "https://www.google.com/s2/favicons?sz=64&domain=hdc-flowtech.com",
   grant: ["none"], // none = chạy thẳng trong trang → bọc được fetch / XMLHttpRequest của chính trang

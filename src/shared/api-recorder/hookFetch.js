@@ -1,5 +1,5 @@
 import { MAX_REQ_BODY } from "./config.js";
-import { save, isTextual, startClock } from "./record.js";
+import { save, isTextual, isStream, startClock } from "./record.js";
 import { pickHeaders, bodyToText } from "./redact.js";
 
 // Bọc window.fetch: trang vẫn nhận đúng response gốc; bản sao (clone) dùng để đọc body.
@@ -18,6 +18,7 @@ export function hookFetch(win = window) {
       (res) => {
         const resType = res.headers.get("content-type") || "";
         const base = { kind: "fetch", method, url, reqHeaders, reqBody, status: res.status, statusText: res.statusText, resType, started };
+        if (isStream(resType, url)) return save({ ...base, resBody: `[stream ${resType || "?"}: không đọc body]` });
         if (!isTextual(resType)) return save({ ...base, resBody: `[${resType} ${res.headers.get("content-length") || "?"}B]` });
         res.clone().text().then((t) => save({ ...base, resBody: t }), () => save({ ...base, resBody: null }));
       },
