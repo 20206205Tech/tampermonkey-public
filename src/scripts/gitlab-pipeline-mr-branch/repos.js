@@ -12,6 +12,7 @@ export const REPOS = {
   "vunm071/mrag-migration": "mragmigration",
   "hieuda/mrag-website": "mragwebsite",
   "vunm071/musamediaagent": "musamediaagent",
+  "vunm071/payment-service": "payment-service", // credit gRPC / HTTP, chart mragargo billing-service (14/12)
 };
 
 // Nhánh → môi trường: mỗi repo có develop hoặc dev, staging, main.
