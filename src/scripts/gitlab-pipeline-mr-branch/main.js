@@ -3,12 +3,14 @@ import { getBranchInfo } from "./getBranchInfo.js";
 import { argoTarget } from "./argoTarget.js";
 import { showButton, showError } from "./createFloatingButton.js";
 
-let lastPath = "";
+let lastKey = "";
 
 async function update() {
-  if (location.pathname === lastPath) return;
-  lastPath = location.pathname;
   const pipeline = pipelineFromUrl();
+  // Đổi tab trong cùng MR (Overview / Changes / Pipelines) không gọi lại API
+  const key = pipeline ? `${pipeline.kind}:${pipeline.project}:${pipeline.id}` : location.pathname;
+  if (key === lastKey) return;
+  lastKey = key;
   if (!pipeline) return;
   try {
     const info = await getBranchInfo(pipeline);

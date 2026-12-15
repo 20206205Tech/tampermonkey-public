@@ -4,6 +4,8 @@ export const RESET_AFTER_MS = 2000;
 
 // URL trang chi tiết pipeline: /<nhóm>/<project>/-/pipelines/<id>
 export const PIPELINE_URL_RE = /^\/(.+?)\/-\/pipelines\/(\d+)(?:\/|$)/;
+// URL trang merge request (kể cả tab Changes / Commits / Pipelines): /<nhóm>/<project>/-/merge_requests/<iid>[/…] (15/12)
+export const MR_URL_RE = /^\/(.+?)\/-\/merge_requests\/(\d+)(?:\/|$)/;
 // ref của pipeline chạy cho MR: refs/merge-requests/<iid>/head | /merge | /train
 export const MR_REF_RE = /^refs\/merge-requests\/(\d+)\//;
 // Dự phòng khi API lỗi: link MR / nhánh ở phần đầu trang pipeline (người dùng gửi selector, 09/12)
