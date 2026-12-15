@@ -2,7 +2,8 @@
 // Vài app không có đoạn /argocd/ trong URL (be-prod, admin-prod, mrag-media-agent-stg/prod): giữ đúng như danh sách gốc.
 // Repo không có ở đây (widgetbe, widgetui, mragmigration, mragwebsite) = không có app ArgoCD.
 // payment-service (chart billing-service): chưa biết tên app ArgoCD, thêm khi có URL.
-const DEV = "https://dev.argocd.hdc-flowtech.com/applications";
+// 15/12: ArgoCD dev chuyển sang dev2 (tên app giữ như dev cũ, chưa đối chiếu được vì cần đăng nhập).
+const DEV = "https://dev2.argocd.hdc-flowtech.com/applications";
 const DEPLOY = "https://deploy.musashino-rag.io.vn/applications";
 const POD = "?resource=kind%3APod";
 
