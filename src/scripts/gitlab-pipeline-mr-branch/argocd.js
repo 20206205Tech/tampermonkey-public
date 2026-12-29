@@ -6,8 +6,11 @@
 const DEV = "https://dev2.argocd.hdc-flowtech.com/applications";
 const DEPLOY = "https://deploy.musashino-rag.io.vn/applications";
 const POD = "?resource=kind%3APod";
+// 29/12: dev / stg thêm &deploy=all → script argocd-auto-sync tự bấm Sync (mọi resource) khi mở; prod không thêm.
+const SYNC = "&deploy=all";
 
-const apps = (base, map) => Object.fromEntries(Object.entries(map).map(([repo, app]) => [repo, `${base}/${app}${POD}`]));
+const apps = (base, map, extra = "") =>
+  Object.fromEntries(Object.entries(map).map(([repo, app]) => [repo, `${base}/${app}${POD}${extra}`]));
 // Repo → chart mragargo (chưa biết tên app): danh sách app lọc theo chart
 const SEARCH = { widgetbe: "mrag-widget", mragwebsite: "landing-page", "payment-service": "billing-service" };
 const search = (base) => Object.fromEntries(Object.entries(SEARCH).map(([repo, q]) => [repo, `${base}?search=${q}`]));
@@ -30,7 +33,7 @@ export const ARGOCD = {
       userbe: "argocd/mrag-be-user",
       userui: "argocd/mrag-user-ui-v2",
       musamediaagent: "argocd/mrag-media-agent",
-  }),
+  }, SYNC),
   },
   stg: {
     ...search(DEPLOY),
@@ -43,7 +46,7 @@ export const ARGOCD = {
       userbe: "argocd/mrag-be-user-stg",
       userui: "argocd/mrag-user-ui-v2-stg",
       musamediaagent: "mrag-media-agent-stg",
-  }),
+  }, SYNC),
   },
   prod: {
     ...search(DEPLOY),

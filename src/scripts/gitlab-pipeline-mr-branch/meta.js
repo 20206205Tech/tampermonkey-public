@@ -3,7 +3,7 @@
 export default {
   name: "GitLab Pipeline MR Branch",
   description: "Nút nổi trên trang pipeline và merge request GitLab: bấm mở ArgoCD (dev / stg / prod) của repo theo nhánh đích của MR",
-  version: "0.0.10",
+  version: "0.0.11",
   match: ["https://gitlab.com/*/-/pipelines/*", "https://gitlab.com/*/-/merge_requests/*"],
   icon: "https://www.google.com/s2/favicons?sz=64&domain=gitlab.com",
   grant: ["none"],
